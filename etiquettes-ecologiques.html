@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étiquettes Écologiques & Biodégradables - Printeknologies</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Police Inter & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        emerald: { // Eco-friendly accent color
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                        },
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-800 smooth-scroll">
+
+    <!-- TOP BAR -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 hidden md:block">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex space-x-6">
+                <span class="flex items-center gap-2 hover:text-white transition cursor-pointer">
+                    <i data-lucide="phone" width="14" height="14"></i> 05 57 99 01 78
+                </span>
+                <span class="flex items-center gap-2 hover:text-white transition cursor-pointer">
+                    <i data-lucide="mail" width="14" height="14"></i> contact@printeknologies.com
+                </span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-white transition">Mentions légales</a>
+                <a href="#" class="hover:text-white transition">CGV</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2" onclick="toggleMenu()">
+                        <i data-lucide="menu" class="text-slate-800"></i>
+                    </button>
+                    <a href="index.html" class="no-underline">
+                        <img src="assets/logo-printeknologies.png" alt="Printeknologies Logo" class="h-10 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+                    <a href="index.html" class="hover:text-orange-500 transition">Accueil</a>
+                    <a href="index.html#solutions" class="text-orange-500 font-bold">Étiquettes</a>
+                    <!-- AJOUT DU LIEN CONFIGURATEUR -->
+                    <a href="configurateur-etiquette.html" class="hover:text-orange-500 transition">Configurateur</a>
+                    <a href="materiel-consommables.html" class="hover:text-orange-500 transition">Matériel</a>
+                    <a href="nos-marques.html" class="hover:text-orange-500 transition">Nos Marques</a>
+                    <a href="conseils-pro.html" class="hover:text-orange-500 transition">Conseils</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex relative group">
+                        <input 
+                            type="text" 
+                            placeholder="Rechercher..." 
+                            class="bg-gray-100 rounded-full py-2 px-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-48 transition-all duration-300 focus:w-64"
+                        />
+                        <i data-lucide="search" class="absolute left-3 top-2.5 text-gray-400 w-4 h-4"></i>
+                    </div>
+                    <a href="#" class="text-slate-600 hover:text-emerald-500 transition">
+                        <i data-lucide="user" width="24" height="24"></i>
+                    </a>
+                    <a href="#" class="relative text-slate-600 hover:text-emerald-500 transition">
+                        <i data-lucide="shopping-cart" width="24" height="24"></i>
+                        <span class="absolute -top-1 -right-1 bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </a>
+                    <a href="devis.html" class="hidden lg:inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition shadow-lg shadow-emerald-500/30 transform hover:-translate-y-0.5">
+                        Demander un devis
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg absolute w-full left-0 z-40">
+            <a href="index.html" class="block text-slate-700 font-medium py-2">Accueil</a>
+            <a href="index.html#solutions" class="block text-orange-600 font-bold py-2 bg-orange-50 px-3 rounded">Étiquettes</a>
+            <a href="configurateur-etiquette.html" class="block text-slate-700 font-medium py-2">Configurateur</a>
+            <a href="materiel-consommables.html" class="block text-slate-700 font-medium py-2">Matériel & Consommables</a>
+            <a href="nos-marques.html" class="block text-slate-700 font-medium py-2">Marques</a>
+            <a href="conseils-pro.html" class="block text-slate-700 font-medium py-2">Conseils</a>
+            <a href="devis.html" class="block text-slate-700 font-medium py-2">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="relative bg-slate-900 text-white py-24 lg:py-36 overflow-hidden">
+        <!-- Background Image Overlay -->
+        <div class="absolute inset-0 opacity-50">
+           <img 
+            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+            alt="Nature et Écologie" 
+            class="w-full h-full object-cover"
+           />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-900/90 via-slate-900/60 to-transparent"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl animate-fade-in-up">
+                <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-6 border border-emerald-500/30">
+                    <i data-lucide="leaf" width="14"></i> Développement Durable
+                </span>
+                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight text-white drop-shadow-lg">
+                    Étiquettes Écologiques
+                </h1>
+                <p class="text-xl text-slate-200 mb-10 leading-relaxed max-w-2xl">
+                    Contribuez à la préservation de l'environnement avec nos solutions d'étiquetage issues de ressources renouvelables. Sans bois, biodégradables et responsables.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#produits" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg font-bold text-center transition transform hover:-translate-y-1 shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2">
+                        Gamme éco-responsable <i data-lucide="arrow-right" width="18"></i>
+                    </a>
+                    <a href="mailto:contact@printeknologies.com" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-lg font-bold text-center transition flex items-center justify-center">
+                        Conseil RSE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BREADCRUMBS -->
+    <div class="bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 py-3 text-xs text-slate-500 flex items-center">
+            <a href="index.html" class="hover:text-emerald-500">Accueil</a> 
+            <i data-lucide="chevron-right" width="12" class="mx-1"></i>
+            <a href="index.html#solutions" class="hover:text-emerald-500">Produits</a> 
+            <i data-lucide="chevron-right" width="12" class="mx-1"></i>
+            <span class="text-slate-800 font-medium">Écologiques</span>
+        </div>
+    </div>
+
+    <!-- CATALOGUE SECTION -->
+    <section id="produits" class="py-20 bg-stone-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-3">Notre Gamme Verte</h2>
+                    <p class="text-slate-600 text-lg">Des matériaux innovants à faible impact environnemental</p>
+                </div>
+                <!-- Sorting -->
+                <div class="mt-4 md:mt-0 relative min-w-[200px]">
+                    <select class="appearance-none bg-white border border-gray-300 text-slate-700 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full p-3 pr-8 shadow-sm cursor-pointer">
+                        <option>Tri par défaut</option>
+                        <option>Impact Carbone</option>
+                        <option>Biodégradabilité</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3 top-3.5 text-gray-500 w-4 h-4 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Produit 1: Biodégradables -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full transform hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img 
+                            src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                            alt="Étiquettes Biodégradables" 
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                        />
+                        <div class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i data-lucide="sprout" width="12"></i> 100% Bio
+                        </div>
+                        <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <!-- LIEN APERÇU -->
+                            <a href="produit-etiquettes-biodegradables.html" class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition duration-300 shadow-lg inline-block">Aperçu</a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors font-serif">
+                            Étiquettes Biodégradables
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
+                            Fabriquées à partir d’amidon de maïs ou de pulpe de bois. Compostables et respectueuses de l'écosystème.
+                        </p>
+                        <!-- LIEN VOIR LE PRODUIT -->
+                        <a href="produit-etiquettes-biodegradables.html" class="w-full border-2 border-emerald-900 text-emerald-900 hover:bg-emerald-800 hover:text-white font-bold py-3 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            Voir le produit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produit 2: Canne Fibre -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full transform hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img 
+                            src="assets/jan-kopriva-nex3P5iBnPg-unsplash.jpg" 
+                            alt="Étiquettes Canne Fibre" 
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                        />
+                        <div class="absolute top-4 right-4 bg-stone-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i data-lucide="recycle" width="12"></i> Recyclé
+                        </div>
+                        <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <!-- LIEN APERÇU -->
+                            <a href="produit-etiquettes-canne-fibre.html" class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition duration-300 shadow-lg inline-block">Aperçu</a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors font-serif">
+                            Étiquettes Canne Fibre
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
+                            Papier texturé conçu à partir de résidus de canne à sucre (bagasse). Zéro déforestation, aspect naturel et premium.
+                        </p>
+                        <!-- LIEN VOIR LE PRODUIT -->
+                        <a href="produit-etiquettes-canne-fibre.html" class="w-full border-2 border-emerald-900 text-emerald-900 hover:bg-emerald-800 hover:text-white font-bold py-3 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            Voir le produit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produit 3: Papier Biosourcé -->
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full transform hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img 
+                            src="assets/victor-g-cTbytd9WZ-A-unsplash.jpg" 
+                            alt="Papier Biosourcé" 
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                        />
+                        <div class="absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <i data-lucide="tree-deciduous" width="12"></i> Biosourcé
+                        </div>
+                        <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <!-- LIEN APERÇU -->
+                            <a href="produit-etiquettes-biosourcees.html" class="bg-white text-slate-900 px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition duration-300 shadow-lg inline-block">Aperçu</a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors font-serif">
+                            Films Biosourcés
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6 flex-grow leading-relaxed">
+                            Alternative écologique aux films plastiques traditionnels (PE/PP). Fabriqués à partir de pulpe de bois ou d'huiles végétales.
+                        </p>
+                        <!-- LIEN VOIR LE PRODUIT -->
+                        <a href="produit-etiquettes-biosourcees.html" class="w-full border-2 border-emerald-900 text-emerald-900 hover:bg-emerald-800 hover:text-white font-bold py-3 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            Voir le produit
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="bg-emerald-700 py-16 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <pattern id="leaf-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M20 20c0-11 9-20 20-20v40c-11 0-20-9-20-20z" fill="currentColor" class="text-white"/>
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#leaf-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+                <div class="text-white max-w-2xl">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4 font-serif">Passez au vert dès maintenant !</h3>
+                    <p class="text-emerald-100 text-lg">
+                        L'étiquette est le premier contact avec votre client. Montrez vos valeurs environnementales avec nos supports certifiés FSC et nos encres sans solvants.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="mailto:contact@printeknologies.com" class="bg-white text-emerald-800 hover:bg-emerald-50 px-8 py-4 rounded-xl font-bold text-lg shadow-xl transition transform hover:scale-105 flex items-center justify-center gap-2">
+                        <i data-lucide="file-signature" width="20"></i> Demander des échantillons
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO & CONTENT SECTION -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <div class="lg:w-1/2 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full mb-6 text-sm font-semibold">
+                        <i data-lucide="globe" width="16" class="text-emerald-600"></i> Engagement Planétaire
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-slate-900 mb-8 leading-tight">
+                        Des solutions alternatives et moins polluantes
+                    </h2>
+                    <div class="prose prose-lg text-slate-600 space-y-6">
+                        <p>
+                            Les étiquettes écologiques sont produites à partir de matériaux issus de ressources renouvelables : sans abattage d’arbres excessif, c’est une solution sans bois, ou à base d’amidon de maïs conforme aux principes du développement durable.
+                        </p>
+                        <p>
+                            <strong>Applications idéales :</strong> Publicité responsable, produits d'hygiène bio, cosmétiques naturels, agroalimentaire local, boissons et spiritueux artisanaux.
+                        </p>
+                        
+                        <div class="mt-8 mb-6 bg-stone-50 p-6 rounded-xl border border-stone-200">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <i data-lucide="droplet" class="text-emerald-500"></i> Nos autres matières
+                            </h3>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="bg-white border border-stone-200 px-3 py-1 rounded text-slate-600">Vélin</span>
+                                <span class="bg-white border border-stone-200 px-3 py-1 rounded text-slate-600">Kromekote</span>
+                                <span class="bg-white border border-stone-200 px-3 py-1 rounded text-slate-600">Couché mat</span>
+                                <span class="bg-white border border-stone-200 px-3 py-1 rounded text-slate-600">Mat wine</span>
+                                <span class="bg-white border border-stone-200 px-3 py-1 rounded text-slate-600">Polyester recyclé</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="#contact" class="inline-flex items-center text-emerald-700 font-bold hover:text-emerald-800 text-lg group">
+                            Consultez nos experts en éco-conception
+                            <i data-lucide="arrow-right" class="ml-2 transform group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 relative order-1 lg:order-2">
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-emerald-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-stone-200 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                    
+                    <div class="relative grid grid-cols-2 gap-4">
+                        <img 
+                            src="https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                            alt="Packaging Bio" 
+                            class="rounded-2xl shadow-xl w-full object-cover h-64 transform translate-y-8"
+                        />
+                        <img 
+                            src="assets/nora-topicals-Fyd9rSbpdVM-unsplash.jpg" 
+                            alt="Cosmétique Naturel" 
+                            class="rounded-2xl shadow-xl w-full object-cover h-64"
+                        />
+                        <div class="col-span-2 bg-slate-900 text-white p-6 rounded-2xl shadow-xl mt-4 border border-slate-800">
+                            <div class="flex items-center gap-4 mb-2">
+                                <div class="bg-emerald-600 p-2 rounded-lg"><i data-lucide="recycle" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Cycle de vie maîtrisé</h4>
+                                    <p class="text-slate-400 text-sm">De la production à la biodégradabilité, nous pensons à l'impact global.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SIGNALS -->
+    <section class="bg-slate-900 text-white py-20 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 font-serif">L'Expertise Printeknologies</h2>
+                <div class="w-24 h-1 bg-emerald-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Feature 1 -->
+                <div class="group p-8 bg-slate-800 rounded-2xl hover:bg-slate-700 transition duration-300 border border-slate-700 hover:border-emerald-500/50">
+                    <div class="w-20 h-20 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white shadow-lg shadow-emerald-500/30 transform group-hover:scale-110 transition duration-300">
+                        <i data-lucide="user-check" width="36" height="36"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Conseil Personnalisé</h3>
+                    <p class="text-slate-400 mb-6">Laissez nos experts prendre en charge votre projet RSE de A à Z !</p>
+                    <a href="#" class="inline-block text-emerald-400 text-sm font-bold uppercase tracking-wide hover:text-white transition group-hover:translate-x-1">
+                        En savoir plus &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group p-8 bg-slate-800 rounded-2xl hover:bg-slate-700 transition duration-300 border border-slate-700 hover:border-blue-500/50">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white shadow-lg shadow-blue-500/30 transform group-hover:scale-110 transition duration-300">
+                        <i data-lucide="settings" width="36" height="36"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Service Après-Vente</h3>
+                    <p class="text-slate-400 mb-6">Des techniciens disponibles pour toute question technique ou réglage machine.</p>
+                    <a href="#" class="inline-block text-blue-400 text-sm font-bold uppercase tracking-wide hover:text-white transition group-hover:translate-x-1">
+                        Contacter le SAV &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group p-8 bg-slate-800 rounded-2xl hover:bg-slate-700 transition duration-300 border border-slate-700 hover:border-stone-500/50">
+                    <div class="w-20 h-20 bg-gradient-to-br from-stone-400 to-stone-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white shadow-lg shadow-stone-500/30 transform group-hover:scale-110 transition duration-300">
+                        <i data-lucide="heart-handshake" width="36" height="36"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Accompagnement</h3>
+                    <p class="text-slate-400 mb-6">Parce que votre satisfaction est notre principale préoccupation.</p>
+                    <a href="#" class="inline-block text-stone-400 text-sm font-bold uppercase tracking-wide hover:text-white transition group-hover:translate-x-1">
+                        Nos engagements &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-16 text-sm border-t border-slate-900">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Printeknologies</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-emerald-500 transition">Qui Sommes Nous</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">Nos Guides</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">Mentions légales</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">CGV</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Service Client</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-emerald-500 transition">Contact / Devis</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">Garanties</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">SAV</a></li>
+                    <li><a href="#" class="hover:text-emerald-500 transition">Livraison</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Newsletter</h4>
+                <p class="mb-4 text-slate-400">Recevez nos dernières actualités, conseils d'experts et offres exclusives.</p>
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Votre email professionnel" class="bg-slate-900 border border-slate-800 text-white px-5 py-3 rounded-lg flex-grow focus:outline-none focus:border-emerald-500 transition" />
+                    <button class="bg-emerald-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/20">S'inscrire</button>
+                </form>
+                <div class="mt-6 flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition"><i data-lucide="linkedin" width="18"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition"><i data-lucide="facebook" width="18"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-emerald-500 hover:text-white transition"><i data-lucide="twitter" width="18"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center pt-8 border-t border-slate-900">
+            <p>© Printeknologies 2025 - Tous droits réservés - <span class="text-slate-600">Conçu pour l'excellence.</span></p>
+        </div>
+    </footer>
+
+    <!-- Script pour les icônes Lucide -->
+    <script>
+        lucide.createIcons();
+        
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

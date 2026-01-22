@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Marques Partenaires - Printeknologies</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Police Inter & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-slate-800 smooth-scroll">
+
+    <!-- TOP BAR -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 hidden md:block">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex space-x-6">
+                <span class="flex items-center gap-2 hover:text-white transition cursor-pointer">
+                    <i data-lucide="phone" width="14" height="14"></i> 05 57 99 01 78
+                </span>
+                <span class="flex items-center gap-2 hover:text-white transition cursor-pointer">
+                    <i data-lucide="mail" width="14" height="14"></i> contact@printeknologies.com
+                </span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-white transition">Mentions légales</a>
+                <a href="#" class="hover:text-white transition">CGV</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2" onclick="toggleMenu()">
+                        <i data-lucide="menu" class="text-slate-800"></i>
+                    </button>
+                    <a href="index.html" class="no-underline">
+                        <img src="assets/logo-printeknologies.png" alt="Printeknologies Logo" class="h-10 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+                    <a href="index.html" class="hover:text-orange-500 transition">Accueil</a>
+                    <a href="index.html#solutions" class="hover:text-orange-500 transition">Étiquettes</a>
+                    <!-- AJOUT DU LIEN CONFIGURATEUR -->
+                    <a href="configurateur-etiquette.html" class="hover:text-orange-500 transition">Configurateur</a>
+                    <a href="materiel-consommables.html" class="hover:text-orange-500 transition">Matériel</a>
+                    <a href="nos-marques.html" class="text-orange-500 font-bold">Nos Marques</a>
+                    <a href="conseils-pro.html" class="hover:text-orange-500 transition">Conseils</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex relative group">
+                        <input 
+                            type="text" 
+                            placeholder="Rechercher..." 
+                            class="bg-gray-100 rounded-full py-2 px-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 w-48 transition-all duration-300 focus:w-64"
+                        />
+                        <i data-lucide="search" class="absolute left-3 top-2.5 text-gray-400 w-4 h-4"></i>
+                    </div>
+                    <a href="#" class="text-slate-600 hover:text-orange-500 transition">
+                        <i data-lucide="user" width="24" height="24"></i>
+                    </a>
+                    <a href="#" class="relative text-slate-600 hover:text-orange-500 transition">
+                        <i data-lucide="shopping-cart" width="24" height="24"></i>
+                        <span class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </a>
+                    <a href="devis.html" class="hidden lg:inline-flex items-center bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition shadow-lg shadow-orange-500/30 transform hover:-translate-y-0.5">
+                        Demander un devis
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg absolute w-full left-0 z-40">
+            <a href="index.html" class="block text-slate-700 font-medium py-2">Accueil</a>
+            <a href="index.html#solutions" class="block text-slate-700 font-medium py-2">Étiquettes</a>
+            <a href="configurateur-etiquette.html" class="block text-slate-700 font-medium py-2">Configurateur</a>
+            <a href="materiel-consommables.html" class="block text-slate-700 font-medium py-2">Matériel & Consommables</a>
+            <a href="nos-marques.html" class="block text-orange-600 font-bold py-2 bg-orange-50 px-3 rounded">Marques</a>
+            <a href="conseils-pro.html" class="block text-slate-700 font-medium py-2">Conseils</a>
+            <a href="devis.html" class="block text-slate-700 font-medium py-2">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="relative bg-slate-900 text-white py-24 lg:py-32 overflow-hidden">
+        <!-- Background Image Overlay -->
+        <div class="absolute inset-0 opacity-40">
+           <img 
+            src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+            alt="Partenariat Business" 
+            class="w-full h-full object-cover"
+           />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-900 via-slate-900/90 to-transparent"></div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="max-w-4xl mx-auto animate-fade-in-up">
+                <span class="inline-block py-1 px-3 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-bold uppercase tracking-wider mb-6 border border-indigo-500/30">
+                    Leader en Impression Numérique
+                </span>
+                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight text-white drop-shadow-lg">
+                    Nos Marques Partenaires
+                </h1>
+                <p class="text-xl text-slate-200 mb-10 leading-relaxed">
+                    Printeknologies collabore avec les leaders mondiaux du Jet d'encre et du Transfert Thermique pour vous offrir fiabilité, performance et innovation.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BREADCRUMBS -->
+    <div class="bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 py-3 text-xs text-slate-500 flex items-center">
+            <a href="index.html" class="hover:text-orange-500">Accueil</a> 
+            <i data-lucide="chevron-right" width="12" class="mx-1"></i>
+            <span class="text-slate-800 font-medium">Nos Marques</span>
+        </div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center max-w-3xl">
+            <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">Expertise & Conseil</h2>
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                Nous sélectionnons rigoureusement nos partenaires pour garantir la pérennité de vos investissements. Nos experts vous accompagnent pour choisir la marque et le modèle parfaitement adaptés à vos volumes et contraintes de production.
+            </p>
+            <div class="flex justify-center gap-4 text-sm font-semibold text-indigo-600">
+                <span class="flex items-center gap-2"><i data-lucide="phone" width="16"></i> 05 57 99 01 78</span>
+                <span class="flex items-center gap-2"><i data-lucide="mail" width="16"></i> contact@printeknologies.com</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS GRID -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-12">
+
+                <!-- VIP COLOR -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <!-- Placeholder for Logo -->
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">VIP COLOR</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Jet d'encre</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Leader des solutions d’impression d’étiquettes couleur numérique innovantes depuis 1998. Capables d’imprimer rapidement, à la demande et à coût réduit, les imprimantes VIP COLOR apportent souplesse et polyvalence.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits VIP COLOR <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PRIMERA -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">PRIMERA</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Tech & Médical</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Fabricant d’imprimantes d’étiquettes couleur et presses numériques spécialisées pour les secteurs de l’industrie et du médical. Primera offre des produits de haute qualité avec un excellent rapport qualité-prix.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits PRIMERA <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EPSON -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">EPSON</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Couleur SGH</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Fondé en 1942, EPSON propose une gamme adaptée aux petites séries avec des imprimantes jet d’encre couleur répondant aux dernières normes du SGH (produits chimiques).
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits EPSON <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NOVEXX -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">NOVEXX</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Industriel</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Leader international dans le transfert thermique. Grâce à leur flexibilité, les imprimantes NOVEXX prennent en charge vos processus d’identification et de traçabilité industrielle.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir NOVEXX SOLUTIONS <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AVERY DENNISON -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">AVERY</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Logistique</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Fabricant de solutions d’étiquetage de codes-barres et d’impression transfert thermique qui accélèrent les performances de la chaîne d’approvisionnement et la productivité.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir AVERY DENNISON <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ZEBRA -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">ZEBRA</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Robustesse</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Solutions d’impression transfert thermique idéales pour les environnements les plus difficiles. Applicable dans un large éventail de secteurs : industriel, pharmaceutique, logistique.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits ZEBRA <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TSC -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">TSC</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Economique</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Avec plus de 20 ans d’expérience, TSC offre des solutions d’impression transfert thermique très économiques, en mode transfert thermique ou thermique direct.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits TSC <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DATAMAX -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 flex flex-col md:flex-row group">
+                    <div class="md:w-1/3 bg-gray-50 flex items-center justify-center p-8 border-r border-gray-100 group-hover:bg-indigo-50 transition">
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold text-slate-900 font-serif">DATAMAX</h3>
+                            <span class="text-xs text-slate-500 uppercase tracking-wide mt-2 block">Compact</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Imprimantes compactes, rentables et faciles à utiliser. Conçues pour les espaces exigus sans sacrifier la qualité d’impression, la fiabilité ou le prix.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-indigo-600 font-bold hover:text-indigo-800 text-sm group-hover:translate-x-1 transition-transform">
+                            Découvrir les produits DATAMAX <i data-lucide="arrow-right" width="16" class="ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SATISFACTION CTA -->
+    <section class="bg-indigo-900 py-16 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-white mb-6">Votre satisfaction, notre challenge au quotidien !</h2>
+            <p class="text-indigo-200 mb-8 max-w-2xl mx-auto">
+                Vous hésitez entre deux marques ? Vous avez des contraintes techniques spécifiques ? Contactez notre équipe technique.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="mailto:contact@printeknologies.com" class="bg-white text-indigo-900 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg shadow-xl transition transform hover:scale-105">
+                    Parler à un expert
+                </a>
+                <a href="tel:0557990178" class="bg-transparent border-2 border-indigo-400 text-white hover:bg-indigo-800 px-8 py-4 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2">
+                    <i data-lucide="phone" width="20"></i> 05 57 99 01 78
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-16 text-sm border-t border-slate-900">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Printeknologies</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-orange-500 transition">Qui Sommes Nous</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Nos Guides</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Mentions légales</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">CGV</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Service Client</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-orange-500 transition">Contact / Devis</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Garanties</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">SAV</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Livraison</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Newsletter</h4>
+                <p class="mb-4 text-slate-400">Recevez nos dernières actualités, conseils d'experts et offres exclusives.</p>
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Votre email professionnel" class="bg-slate-900 border border-slate-800 text-white px-5 py-3 rounded-lg flex-grow focus:outline-none focus:border-orange-500 transition" />
+                    <button class="bg-orange-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">S'inscrire</button>
+                </form>
+                <div class="mt-6 flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"><i data-lucide="linkedin" width="18"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"><i data-lucide="facebook" width="18"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-orange-500 hover:text-white transition"><i data-lucide="twitter" width="18"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center pt-8 border-t border-slate-900">
+            <p>© Printeknologies 2025 - Tous droits réservés - <span class="text-slate-600">Conçu pour l'excellence.</span></p>
+        </div>
+    </footer>
+
+    <!-- Script pour les icônes Lucide -->
+    <script>
+        lucide.createIcons();
+        
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

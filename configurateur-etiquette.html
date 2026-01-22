@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurateur d'Étiquette Sur-Mesure - Printeknologies</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Police Inter & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- jsPDF for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* Styles pour le configurateur */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .step-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: 2px solid #f1f5f9;
+        }
+        .option-card:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .option-card.selected {
+            border-color: #f97316; /* orange-500 */
+            background-color: #fff7ed; /* orange-50 */
+            position: relative;
+        }
+        .option-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #f97316;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Tooltip simple */
+        .tooltip-container {
+            position: relative;
+        }
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.75rem;
+            font-weight: normal;
+            line-height: 1.4;
+            pointer-events: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Spinner for loading */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #ffffff;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-slate-800 smooth-scroll flex flex-col min-h-screen">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2" onclick="toggleMenu()">
+                        <i data-lucide="menu" class="text-slate-800"></i>
+                    </button>
+                    <a href="index.html" class="no-underline">
+                        <img src="assets/logo-printeknologies.png" alt="Printeknologies Logo" class="h-10 w-auto">
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+                    <a href="index.html" class="hover:text-orange-500 transition">Accueil</a>
+                    <div class="relative group">
+                        <button class="hover:text-orange-500 transition flex items-center gap-1">
+                            Étiquettes <i data-lucide="chevron-down" width="14"></i>
+                        </button>
+                        <div class="absolute left-0 mt-2 w-64 bg-white border border-gray-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                            <a href="etiquettes-vins.html" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">Vins & Spiritueux</a>
+                            <a href="etiquettes-packaging.html" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">Packaging & Produit</a>
+                            <a href="etiquettes-pharma.html" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">Pharma & Médical</a>
+                            <a href="etiquettes-technique.html" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">Technique & Industriel</a>
+                            <a href="etiquettes-securite.html" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">Sécurité & Antivol</a>
+                            <a href="etiquettes-ecologiques.html" class="block px-4 py-3 hover:bg-gray-50 transition">Écologiques</a>
+                        </div>
+                    </div>
+                    <a href="materiel-consommables.html" class="hover:text-orange-500 transition">Matériel</a>
+                    <a href="nos-marques.html" class="hover:text-orange-500 transition">Nos Marques</a>
+                    <a href="conseils-pro.html" class="hover:text-orange-500 transition">Conseils du Pro</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <a href="devis.html" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition shadow-lg shadow-orange-500/30 transform hover:-translate-y-0.5">
+                        Devis Gratuit
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg absolute w-full left-0 z-40">
+            <a href="index.html" class="block text-slate-700 font-medium py-2">Accueil</a>
+            <div class="py-2">
+                <span class="block text-orange-600 font-bold mb-2 px-3">Étiquettes</span>
+                <div class="pl-6 space-y-2 border-l-2 border-gray-100 ml-3">
+                    <a href="etiquettes-vins.html" class="block text-sm text-gray-600">Vins & Spiritueux</a>
+                    <a href="etiquettes-packaging.html" class="block text-sm text-gray-600">Packaging</a>
+                    <a href="etiquettes-pharma.html" class="block text-sm text-gray-600">Pharma</a>
+                    <a href="etiquettes-technique.html" class="block text-sm text-gray-600">Industrie</a>
+                    <a href="etiquettes-securite.html" class="block text-sm text-gray-600">Sécurité</a>
+                    <a href="etiquettes-ecologiques.html" class="block text-sm text-gray-600">Écologique</a>
+                </div>
+            </div>
+            <a href="materiel-consommables.html" class="block text-slate-700 font-medium py-2 px-3">Matériel</a>
+            <a href="nos-marques.html" class="block text-slate-700 font-medium py-2 px-3">Marques</a>
+            <a href="conseils-pro.html" class="block text-slate-700 font-medium py-2 px-3">Conseils</a>
+            <a href="devis.html" class="block text-slate-700 font-medium py-2 px-3">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO CONFIGURATOR -->
+    <div class="bg-slate-900 text-white py-12 lg:py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl lg:text-4xl font-serif font-bold mb-4">Configurateur d'Étiquette Intelligent</h1>
+            <p class="text-slate-300 max-w-2xl mx-auto text-sm lg:text-base">
+                Définissez vos besoins en quelques étapes. Notre algorithme sélectionne automatiquement les matériaux et finitions adaptés à votre secteur d'activité.
+            </p>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="bg-white border-b border-gray-200 sticky top-[72px] z-30 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4 max-w-4xl mx-auto">
+                <div class="flex items-center gap-2 text-orange-500 font-bold" id="step1-indicator">
+                    <span class="w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center text-sm">1</span>
+                    <span class="hidden sm:inline">Secteur</span>
+                </div>
+                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"><div class="h-full bg-orange-500 rounded transition-all duration-500" style="width: 0%" id="progress-bar"></div></div>
+                <div class="flex items-center gap-2 text-slate-400" id="step2-indicator">
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">2</span>
+                    <span class="hidden sm:inline">Format</span>
+                </div>
+                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"></div>
+                <div class="flex items-center gap-2 text-slate-400" id="step3-indicator">
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">3</span>
+                    <span class="hidden sm:inline">Matière</span>
+                </div>
+                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"></div>
+                <div class="flex items-center gap-2 text-slate-400" id="step4-indicator">
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">4</span>
+                    <span class="hidden sm:inline">Logistique</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIGURATOR FORM -->
+    <section class="py-12 flex-grow bg-gray-50">
+        <div class="container mx-auto px-4">
+            <form id="configForm" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden relative min-h-[500px]">
+                
+                <!-- STEP 1: SECTOR -->
+                <div id="step1" class="step-content active p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Quel est votre secteur d'activité ?</h2>
+                    <p class="text-slate-500 mb-8">Ce choix nous permet de filtrer les matériaux et adhésifs compatibles avec vos contraintes.</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('vin')">
+                            <i data-lucide="wine" class="mx-auto mb-4 text-orange-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Vins & Spiritueux</h3>
+                            <p class="text-xs text-slate-500 mt-2">Papiers texturés, Aqua-proof, Dorure</p>
+                        </div>
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('industrie')">
+                            <i data-lucide="package" class="mx-auto mb-4 text-blue-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Industrie & Logistique</h3>
+                            <p class="text-xs text-slate-500 mt-2">Durabilité, Adhésif fort, Code-barres</p>
+                        </div>
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('pharma')">
+                            <i data-lucide="activity" class="mx-auto mb-4 text-teal-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Pharmaceutique</h3>
+                            <p class="text-xs text-slate-500 mt-2">Faible migration, Cryogénie, Petits formats</p>
+                        </div>
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('cosmetique')">
+                            <i data-lucide="sparkles" class="mx-auto mb-4 text-purple-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Cosmétique</h3>
+                            <p class="text-xs text-slate-500 mt-2">No-label look, Résistance gras/eau</p>
+                        </div>
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('securite')">
+                            <i data-lucide="lock" class="mx-auto mb-4 text-red-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Sécurité</h3>
+                            <p class="text-xs text-slate-500 mt-2">VOID, Destructible, Hologramme</p>
+                        </div>
+                        <div class="option-card rounded-xl p-6 text-center" onclick="setSector('eco')">
+                            <i data-lucide="leaf" class="mx-auto mb-4 text-green-500 w-10 h-10"></i>
+                            <h3 class="font-bold text-slate-900">Écologique</h3>
+                            <p class="text-xs text-slate-500 mt-2">Recyclé, Biosourcé, Compostable</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: FORMAT -->
+                <div id="step2" class="step-content p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Format & Dimensions</h2>
+                    <p class="text-slate-500 mb-8">Définissez la géométrie de votre étiquette.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Rectangle')">
+                            <div class="w-12 h-8 border-2 border-slate-400 rounded-sm bg-slate-100"></div>
+                            <span class="font-bold text-sm">Rectangle</span>
+                        </div>
+                        <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Rond/Ovale')">
+                            <div class="w-10 h-10 border-2 border-slate-400 rounded-full bg-slate-100"></div>
+                            <span class="font-bold text-sm">Rond / Ovale</span>
+                        </div>
+                        <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Forme Libre')">
+                            <i data-lucide="pen-tool" class="w-6 h-6 text-slate-400"></i>
+                            <span class="font-bold text-sm">Forme Libre</span>
+                            <span class="text-xs text-slate-400">(Découpe laser)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <h3 class="font-bold text-slate-800 mb-4">Dimensions (en mm)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Largeur (Laize)</label>
+                                <input type="number" id="width" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="ex: 100">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Hauteur (Avance)</label>
+                                <input type="number" id="height" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="ex: 150">
+                            </div>
+                        </div>
+                        <div class="mt-4 flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" id="checkLivret" class="text-orange-500 focus:ring-orange-500 rounded">
+                                <span class="text-sm text-slate-600 group-hover:text-orange-600 transition">Étiquette Livret (Multi-feuillets)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" id="checkRectoVerso" class="text-orange-500 focus:ring-orange-500 rounded">
+                                <span class="text-sm text-slate-600 group-hover:text-orange-600 transition">Impression Recto-Verso (Sur colle)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" onclick="prevStep(1)" class="text-slate-500 hover:text-slate-800 font-bold px-6 py-3">Retour</button>
+                        <button type="button" onclick="nextStep(3)" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition">Suivant</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: MATERIALS & FINISHES -->
+                <div id="step3" class="step-content p-8">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-2xl font-bold text-slate-900">Matières & Finitions</h2>
+                        <span id="sector-display" class="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"></span>
+                    </div>
+                    <p class="text-slate-500 mb-8">Sélection intelligente basée sur votre secteur d'activité.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Col 1: Matière -->
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="layers" width="18"></i> Support</h3>
+                            <div class="space-y-3" id="materials-container">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Col 2: Adhésif -->
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="sticky-note" width="18"></i> Adhésif</h3>
+                            <div class="space-y-3" id="adhesives-container">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Col 3: Finitions -->
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="sparkles" width="18"></i> Finitions</h3>
+                            <div class="space-y-3" id="finishes-container">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-12 flex justify-between">
+                        <button type="button" onclick="prevStep(2)" class="text-slate-500 hover:text-slate-800 font-bold px-6 py-3">Retour</button>
+                        <button type="button" onclick="nextStep(4)" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition">Suivant</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: CONDITIONNEMENT & ENVOI -->
+                <div id="step4" class="step-content p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Conditionnement & Validation</h2>
+                    <p class="text-slate-500 mb-8">Format de livraison adapté à votre équipement.</p>
+
+                    <div class="mb-8">
+                        <label class="block text-sm font-semibold text-slate-700 mb-3">Format de livraison</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Rouleaux')">
+                                <i data-lucide="disc" class="mx-auto mb-2 text-slate-600"></i>
+                                <span class="font-bold text-sm block">Rouleaux</span>
+                                <span class="text-xs text-slate-500">Pose auto / Imprimante</span>
+                            </div>
+                            <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Planches')">
+                                <i data-lucide="file" class="mx-auto mb-2 text-slate-600"></i>
+                                <span class="font-bold text-sm block">Planches A4/A5</span>
+                                <span class="text-xs text-slate-500">Pose manuelle</span>
+                            </div>
+                            <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Unité')">
+                                <i data-lucide="scissors" class="mx-auto mb-2 text-slate-600"></i>
+                                <span class="font-bold text-sm block">À l'unité</span>
+                                <span class="text-xs text-slate-500">Distribution</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-gray-100 pt-8">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-3">Sens d'enroulement (Sortie)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Pied en premier')">
+                                    <i data-lucide="arrow-up-circle" class="text-slate-400"></i>
+                                    <span class="text-xs font-bold">Pied (Bas) premier</span>
+                                </div>
+                                <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Tête en premier')">
+                                    <i data-lucide="arrow-down-circle" class="text-slate-400"></i>
+                                    <span class="text-xs font-bold">Tête (Haut) premier</span>
+                                </div>
+                                <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Gauche premier')">
+                                    <i data-lucide="arrow-left-circle" class="text-slate-400"></i>
+                                    <span class="text-xs font-bold">Gauche premier</span>
+                                </div>
+                                <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Droit premier')">
+                                    <i data-lucide="arrow-right-circle" class="text-slate-400"></i>
+                                    <span class="text-xs font-bold">Droit premier</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Diamètre Mandrin</label>
+                                <select id="mandrin" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none bg-white">
+                                    <option value="76mm">76 mm (Standard Industriel)</option>
+                                    <option value="40mm">40 mm (Imprimante Bureau)</option>
+                                    <option value="25mm">25 mm (Imprimante Mobile)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Quantité Totale</label>
+                                <input type="number" id="quantite" placeholder="ex: 10 000 étiquettes" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none bg-orange-50 font-bold text-orange-600">
+                            </div>
+                            
+                            <!-- Email pour réception -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Votre Email</label>
+                                <input type="email" id="userEmail" placeholder="votre@email.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex justify-between items-center">
+                        <button type="button" onclick="prevStep(3)" class="text-slate-500 hover:text-slate-800 font-bold px-6 py-3">Retour</button>
+                        <button id="btnSend" type="button" onclick="generateAndSendPDF()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-xl shadow-xl transition transform hover:-translate-y-1 flex items-center gap-2">
+                            <span id="btnText">Envoyer la demande</span>
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-500 py-16 text-sm border-t border-slate-900 mt-auto">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Printeknologies</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-orange-500 transition">Qui Sommes Nous</a></li>
+                    <li><a href="conseils-pro.html" class="hover:text-orange-500 transition">Nos Guides</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Mentions légales</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">CGV</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Service Client</h4>
+                <ul class="space-y-3">
+                    <li><a href="devis.html" class="hover:text-orange-500 transition">Contact / Devis</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Garanties</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">SAV</a></li>
+                    <li><a href="#" class="hover:text-orange-500 transition">Livraison</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Newsletter</h4>
+                <p class="mb-4 text-slate-400">Recevez nos conseils techniques et offres exclusives.</p>
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Votre email professionnel" class="bg-slate-900 border border-slate-800 text-white px-5 py-3 rounded-lg flex-grow focus:outline-none focus:border-orange-500 transition" />
+                    <button class="bg-orange-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center pt-8 border-t border-slate-900">
+            <p>© Printeknologies 2025 - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Logic Javascript -->
+    <script>
+        lucide.createIcons();
+        
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- Configurator State ---
+        let configState = {
+            sector: '',
+            sectorLabel: '',
+            shape: '',
+            width: '',
+            height: '',
+            isLivret: false,
+            isRectoVerso: false,
+            material: '',
+            adhesive: '',
+            finishes: [],
+            packaging: '',
+            winding: '',
+            mandrin: '',
+            quantity: '',
+            userEmail: ''
+        };
+
+        // --- Logic: Options Data (Based on user files) ---
+        const optionsData = {
+            'vin': {
+                label: 'Vins & Spiritueux',
+                materials: [
+                    { name: 'Papier Texturé (Vergé/Coton)', tooltip: 'Aspect authentique et traditionnel.' },
+                    { name: 'Papier Couché Premium', tooltip: 'Rendu brillant pour couleurs éclatantes.' },
+                    { name: 'Synthétique PP (Aqua-Proof)', tooltip: 'Résiste au seau à glace et humidité.' },
+                    { name: 'Papier Biosourcé Canne/Fibre', tooltip: 'Éco-responsable et naturel.' }
+                ],
+                adhesives: [
+                    { name: 'Permanent (WLA - Wet Strength)', tooltip: 'Résiste à l\'immersion dans l\'eau.' },
+                    { name: 'Enlevable (Soluble)', tooltip: 'Pour le réemploi des bouteilles.' }
+                ],
+                finishes: ['Dorure à chaud', 'Gaufrage', 'Vernis Sélectif 3D', 'Pelliculage Mat Soft-Touch']
+            },
+            'industrie': {
+                label: 'Industrie & Logistique',
+                materials: [
+                    { name: 'Polyester (PET) Blanc/Argent', tooltip: 'Extrême résistance mécanique et thermique.' },
+                    { name: 'Polypropylène (PP) Renforcé', tooltip: 'Résistant aux déchirures.' },
+                    { name: 'Vinyle (PVC)', tooltip: 'Souple pour surfaces courbes.' },
+                    { name: 'Polyimide (Kapton)', tooltip: 'Très haute température (260°C).' }
+                ],
+                adhesives: [
+                    { name: 'Permanent Renforcé (High Tack)', tooltip: 'Pour surfaces rugueuses ou grasses.' },
+                    { name: 'Permanent Standard', tooltip: 'Usage général.' }
+                ],
+                finishes: ['Pelliculage de protection (Anti-UV/Chimie)', 'Vernis Mat']
+            },
+            'pharma': {
+                label: 'Pharmaceutique & Santé',
+                materials: [
+                    { name: 'Papier Couché Faible Migration', tooltip: 'Conforme normes santé.' },
+                    { name: 'PP/PE Blanc ou Transparent', tooltip: 'Souple pour flacons et tubes.' },
+                    { name: 'Papier Cryogénique', tooltip: 'Résiste jusqu\'à -196°C.' },
+                    { name: 'Étiquette Livret (Multipages)', tooltip: 'Pour notices volumineuses.' }
+                ],
+                adhesives: [
+                    { name: 'Permanent Cryogénique', tooltip: 'Azote liquide et congélateurs.' },
+                    { name: 'Permanent Pharma', tooltip: 'Sécurité migration.' },
+                    { name: 'Double Enduction', tooltip: 'Détachable pour dossier patient.' }
+                ],
+                finishes: ['Vernis Brillant', 'Témoin de stérilisation (Thermochromique)']
+            },
+            'cosmetique': {
+                label: 'Cosmétique & Beauté',
+                materials: [
+                    { name: 'PP Ultra-Transparent (No-label look)', tooltip: 'Invisible sur le flacon.' },
+                    { name: 'PE Souple (Squeezable)', tooltip: 'Pour tubes souples.' },
+                    { name: 'Papier Métallisé', tooltip: 'Effet luxe or/argent.' },
+                    { name: 'Plastique Océanique Recyclé', tooltip: 'Engagement environnemental fort.' }
+                ],
+                adhesives: [
+                    { name: 'Permanent Transparent', tooltip: 'Invisible sous le film.' },
+                    { name: 'Renforcé', tooltip: 'Résistant aux huiles et crèmes.' }
+                ],
+                finishes: ['Dorure à froid', 'Sérigraphie (Relief)', 'Vernis Brillant', 'Vernis Mat']
+            },
+            'securite': {
+                label: 'Sécurité & Contrôle',
+                materials: [
+                    { name: 'Polyester VOID (Blanc/Argent)', tooltip: 'Laisse un message à l\'arrachage.' },
+                    { name: 'Vinyle Destructible (Coquille d\'oeuf)', tooltip: 'Se brise en morceaux.' },
+                    { name: 'Hologramme 2D/3D', tooltip: 'Anti-contrefaçon visuelle.' }
+                ],
+                adhesives: [
+                    { name: 'Permanent Inviolable', tooltip: 'Prise rapide et définitive.' }
+                ],
+                finishes: ['Numérotation Séquentielle', 'Vernis de protection', 'Encre invisible UV']
+            },
+            'eco': {
+                label: 'Écologique',
+                materials: [
+                    { name: 'Papier Canne-Fibre (Bagasse)', tooltip: '95% résidus de canne à sucre.' },
+                    { name: 'Papier Herbe (Grass Paper)', tooltip: 'Fibres d\'herbe séchée.' },
+                    { name: 'Papier Minéral (Pierre)', tooltip: 'Sans bois ni eau.' },
+                    { name: 'Plastique Océanique Recyclé', tooltip: 'Déchets collectés près des côtes.' },
+                    { name: 'PLA (Amidon de Maïs)', tooltip: 'Biodégradable & Compostable.' }
+                ],
+                adhesives: [
+                    { name: 'Acrylique Base Eau (Bio)', tooltip: 'Faible impact environnemental.' },
+                    { name: 'Compostable', tooltip: 'Norme EN 13432.' }
+                ],
+                finishes: ['Vernis Mat (Aspect naturel)', 'Non pelliculé (Zéro plastique)']
+            }
+        };
+
+        // --- Step Management ---
+        function setSector(sector) {
+            configState.sector = sector;
+            configState.sectorLabel = optionsData[sector].label;
+            
+            // UI Update
+            const cards = document.querySelectorAll('#step1 .option-card');
+            cards.forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            document.getElementById('sector-display').innerText = configState.sectorLabel;
+            
+            loadStep3(sector);
+            setTimeout(() => nextStep(2), 300);
+        }
+
+        function selectShape(element, shape) {
+            configState.shape = shape;
+            const container = element.parentNode;
+            Array.from(container.children).forEach(el => {
+                el.classList.remove('selected', 'border-orange-500', 'bg-orange-50');
+                el.classList.add('border-gray-100');
+            });
+            element.classList.remove('border-gray-100');
+            element.classList.add('selected', 'border-orange-500', 'bg-orange-50');
+        }
+
+        function selectOptionGroup(type, element, value) {
+            configState[type] = value;
+            const container = element.parentNode;
+            Array.from(container.children).forEach(el => {
+                el.classList.remove('selected', 'border-orange-500', 'bg-orange-50');
+                el.classList.add('border-gray-200'); // default border
+            });
+            element.classList.remove('border-gray-200');
+            element.classList.add('selected', 'border-orange-500', 'bg-orange-50');
+        }
+
+        function loadStep3(sector) {
+            const data = optionsData[sector];
+            
+            // Materials
+            let matHTML = '';
+            data.materials.forEach(m => {
+                matHTML += `
+                    <div class="tooltip-container">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="material" value="${m.name}" class="text-orange-500 focus:ring-orange-500" onclick="configState.material = '${m.name}'">
+                            <span class="text-sm font-medium">${m.name}</span>
+                        </label>
+                        <div class="tooltip-text">${m.tooltip}</div>
+                    </div>`;
+            });
+            document.getElementById('materials-container').innerHTML = matHTML;
+
+            // Adhesives
+            let adhHTML = '';
+            data.adhesives.forEach(a => {
+                adhHTML += `
+                    <div class="tooltip-container">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="adhesive" value="${a.name}" class="text-orange-500 focus:ring-orange-500" onclick="configState.adhesive = '${a.name}'">
+                            <span class="text-sm font-medium">${a.name}</span>
+                        </label>
+                         <div class="tooltip-text">${a.tooltip}</div>
+                    </div>`;
+            });
+            document.getElementById('adhesives-container').innerHTML = adhHTML;
+
+            // Finishes
+            let finHTML = '';
+            data.finishes.forEach(f => {
+                finHTML += `
+                    <label class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition cursor-pointer">
+                        <input type="checkbox" value="${f}" class="rounded text-orange-500 focus:ring-orange-500 border-gray-300" onchange="updateFinishes(this)">
+                        <span class="text-sm">${f}</span>
+                    </label>`;
+            });
+            document.getElementById('finishes-container').innerHTML = finHTML;
+        }
+
+        function updateFinishes(checkbox) {
+            if(checkbox.checked) {
+                configState.finishes.push(checkbox.value);
+            } else {
+                configState.finishes = configState.finishes.filter(f => f !== checkbox.value);
+            }
+        }
+
+        function nextStep(stepNumber) {
+            // Save step 2 inputs if leaving step 2
+            if(stepNumber === 3) {
+                configState.width = document.getElementById('width').value;
+                configState.height = document.getElementById('height').value;
+                configState.isLivret = document.getElementById('checkLivret').checked;
+                configState.isRectoVerso = document.getElementById('checkRectoVerso').checked;
+            }
+
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+            updateProgressBar(stepNumber);
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+        }
+
+        function prevStep(stepNumber) {
+            nextStep(stepNumber);
+        }
+
+        function updateProgressBar(stepNumber) {
+            const percentages = {1: '0%', 2: '33%', 3: '66%', 4: '100%'};
+            document.getElementById('progress-bar').style.width = percentages[stepNumber];
+
+            for(let i=1; i<=4; i++) {
+                const ind = document.getElementById('step'+i+'-indicator');
+                const circle = ind.querySelector('span:first-child');
+                if(i <= stepNumber) {
+                    ind.classList.remove('text-slate-400');
+                    ind.classList.add('text-orange-500', 'font-bold');
+                    circle.classList.remove('bg-gray-200', 'text-slate-600');
+                    circle.classList.add('bg-orange-500', 'text-white');
+                } else {
+                    ind.classList.add('text-slate-400');
+                    ind.classList.remove('text-orange-500', 'font-bold');
+                    circle.classList.add('bg-gray-200', 'text-slate-600');
+                    circle.classList.remove('bg-orange-500', 'text-white');
+                }
+            }
+        }
+
+        // --- PDF Generation & Sending ---
+        async function generateAndSendPDF() {
+            // Collect final data
+            configState.mandrin = document.getElementById('mandrin').value;
+            configState.quantity = document.getElementById('quantite').value;
+            configState.userEmail = document.getElementById('userEmail').value;
+
+            // Basic validation
+            if(!configState.userEmail) {
+                alert("Veuillez entrer votre adresse email.");
+                return;
+            }
+
+            const btn = document.getElementById('btnSend');
+            const btnText = document.getElementById('btnText');
+            
+            // Loading State
+            btn.disabled = true;
+            btnText.innerHTML = ""; 
+            const spinner = document.createElement('div');
+            spinner.className = 'spinner';
+            btnText.appendChild(spinner);
+            
+            try {
+                // Initialize jsPDF
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Add Logo (Using the provided URL - Note: CORS might block this in local file, 
+                // in production use a local asset or base64 string)
+                // For demo purposes, we'll try to add it, if it fails we continue.
+                const logoUrl = "https://i.postimg.cc/8kXD1V5K/logo-printeknologies.png";
+                try {
+                    const img = await new Promise((resolve) => {
+                        const image = new Image();
+                        image.crossOrigin = "Anonymous";
+                        image.src = logoUrl;
+                        image.onload = () => resolve(image);
+                        image.onerror = () => resolve(null);
+                    });
+                    if(img) doc.addImage(img, 'PNG', 10, 10, 50, 15); // x, y, w, h
+                } catch(e) { console.log("Image load error", e); }
+
+                // Title
+                doc.setFontSize(22);
+                doc.setTextColor(234, 88, 12); // Orange
+                doc.text("Demande de Devis - Configuration", 10, 40);
+
+                // Date
+                doc.setFontSize(10);
+                doc.setTextColor(100);
+                doc.text("Date: " + new Date().toLocaleDateString(), 10, 50);
+
+                // Table Content
+                const tableData = [
+                    ["Secteur", configState.sectorLabel],
+                    ["Format", `${configState.shape || 'Non défini'} (${configState.width || 0} x ${configState.height || 0} mm)`],
+                    ["Options Spéciales", `${configState.isLivret ? 'Livret ' : ''}${configState.isRectoVerso ? 'Recto-Verso' : ''}`],
+                    ["Matière", configState.material || 'Non défini'],
+                    ["Adhésif", configState.adhesive || 'Non défini'],
+                    ["Finitions", configState.finishes.join(', ') || 'Aucune'],
+                    ["Conditionnement", configState.packaging || 'Rouleaux'],
+                    ["Sens de sortie", configState.winding || 'Non défini'],
+                    ["Mandrin", configState.mandrin],
+                    ["Quantité", configState.quantity],
+                    ["Email Client", configState.userEmail]
+                ];
+
+                doc.autoTable({
+                    startY: 60,
+                    head: [['Paramètre', 'Sélection']],
+                    body: tableData,
+                    theme: 'striped',
+                    headStyles: { fillColor: [234, 88, 12] }
+                });
+
+                // Generate Blob
+                const pdfBlob = doc.output('blob');
+                
+                // Simulate sending to backend (API simulation)
+                await new Promise(r => setTimeout(r, 1500));
+
+                // Success State
+                btn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+                btn.classList.add('bg-green-600');
+                btnText.innerText = "Demande envoyée !";
+                
+                // Alert for demo purpose (In real app, backend sends email)
+                alert("Votre configuration a été générée. Dans un environnement réel, le PDF serait envoyé automatiquement à c.casellas@printeknologies.com et une copie à votre adresse.");
+
+                // Optional: Download for user
+                doc.save('Devis_Printeknologies.pdf');
+
+            } catch (error) {
+                console.error(error);
+                alert("Une erreur est survenue lors de la génération du PDF.");
+                btn.disabled = false;
+                btnText.innerText = "Réessayer";
+            }
+        }
+    </script>
+</body>
+</html>

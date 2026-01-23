@@ -14,7 +14,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- jsPDF for PDF Generation -->
+    <!-- jsPDF pour la génération PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
 
@@ -46,6 +46,7 @@
             transition: all 0.2s ease-in-out;
             cursor: pointer;
             border: 2px solid #f1f5f9;
+            background-color: white;
         }
         .option-card:hover {
             border-color: #cbd5e1;
@@ -60,37 +61,50 @@
         .option-card.selected::after {
             content: '✓';
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             color: #f97316;
             font-weight: bold;
             font-size: 1.2rem;
         }
         
-        /* Tooltip simple */
-        .tooltip-container {
+        /* Tooltip avec point d'interrogation */
+        .tooltip-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background-color: #e2e8f0;
+            color: #64748b;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: help;
+            margin-left: 8px;
             position: relative;
+            flex-shrink: 0;
         }
         .tooltip-text {
             visibility: hidden;
-            width: 250px;
+            width: 280px;
             background-color: #1e293b;
             color: #fff;
-            text-align: center;
+            text-align: left;
             border-radius: 6px;
-            padding: 8px;
+            padding: 12px;
             position: absolute;
-            z-index: 10;
-            bottom: 125%;
+            z-index: 50;
+            bottom: 140%;
             left: 50%;
-            margin-left: -125px;
+            margin-left: -140px;
             opacity: 0;
             transition: opacity 0.3s;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: normal;
             line-height: 1.4;
             pointer-events: none;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
         }
         .tooltip-text::after {
             content: "";
@@ -102,24 +116,37 @@
             border-style: solid;
             border-color: #1e293b transparent transparent transparent;
         }
-        .tooltip-container:hover .tooltip-text {
+        .tooltip-trigger:hover .tooltip-text {
             visibility: visible;
             opacity: 1;
         }
 
-        /* Spinner for loading */
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.3);
+        /* Indicateur d'étape */
+        .step-circle {
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            border-top: 4px solid #ffffff;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-            display: inline-block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .step-line {
+            height: 4px;
+            flex-grow: 1;
+            margin: 0 10px;
+            border-radius: 2px;
+            background-color: #e2e8f0;
+            position: relative;
+        }
+        .step-line-fill {
+            height: 100%;
+            background-color: #f97316;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 2px;
         }
     </style>
     
@@ -198,8 +225,6 @@
                 </div>
             </div>
             <a href="materiel-consommables.html" class="block text-slate-700 font-medium py-2 px-3">Matériel</a>
-            <a href="nos-marques.html" class="block text-slate-700 font-medium py-2 px-3">Marques</a>
-            <a href="conseils-pro.html" class="block text-slate-700 font-medium py-2 px-3">Conseils</a>
             <a href="devis.html" class="block text-slate-700 font-medium py-2 px-3">Contact</a>
         </div>
     </header>
@@ -218,24 +243,34 @@
     <div class="bg-white border-b border-gray-200 sticky top-[72px] z-30 shadow-sm">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4 max-w-4xl mx-auto">
-                <div class="flex items-center gap-2 text-orange-500 font-bold" id="step1-indicator">
-                    <span class="w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center text-sm">1</span>
-                    <span class="hidden sm:inline">Secteur</span>
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-2" id="step1-indicator">
+                    <div class="step-circle bg-orange-500 text-white">1</div>
+                    <span class="text-sm font-bold text-orange-500">Secteur</span>
                 </div>
-                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"><div class="h-full bg-orange-500 rounded transition-all duration-500" style="width: 0%" id="progress-bar"></div></div>
-                <div class="flex items-center gap-2 text-slate-400" id="step2-indicator">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">2</span>
-                    <span class="hidden sm:inline">Format</span>
+                
+                <div class="step-line"><div class="step-line-fill" id="line1"></div></div>
+                
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row items-center gap-2" id="step2-indicator">
+                    <div class="step-circle bg-gray-200 text-slate-500">2</div>
+                    <span class="text-sm font-medium text-slate-500">Format</span>
                 </div>
-                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"></div>
-                <div class="flex items-center gap-2 text-slate-400" id="step3-indicator">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">3</span>
-                    <span class="hidden sm:inline">Matière</span>
+
+                <div class="step-line"><div class="step-line-fill" id="line2"></div></div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row items-center gap-2" id="step3-indicator">
+                    <div class="step-circle bg-gray-200 text-slate-500">3</div>
+                    <span class="text-sm font-medium text-slate-500">Matière</span>
                 </div>
-                <div class="h-1 flex-grow mx-2 bg-gray-200 rounded"></div>
-                <div class="flex items-center gap-2 text-slate-400" id="step4-indicator">
-                    <span class="w-8 h-8 rounded-full bg-gray-200 text-slate-600 flex items-center justify-center text-sm">4</span>
-                    <span class="hidden sm:inline">Logistique</span>
+
+                <div class="step-line"><div class="step-line-fill" id="line3"></div></div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row items-center gap-2" id="step4-indicator">
+                    <div class="step-circle bg-gray-200 text-slate-500">4</div>
+                    <span class="text-sm font-medium text-slate-500">Logistique</span>
                 </div>
             </div>
         </div>
@@ -246,16 +281,18 @@
         <div class="container mx-auto px-4">
             <form id="configForm" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden relative min-h-[500px]">
                 
-                <!-- STEP 1: SECTOR -->
-                <div id="step1" class="step-content active p-8">
-                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Quel est votre secteur d'activité ?</h2>
-                    <p class="text-slate-500 mb-8">Ce choix nous permet de filtrer les matériaux et adhésifs compatibles avec vos contraintes.</p>
+                <!-- STEP 1: SECTEUR -->
+                <div id="step1" class="step-content active p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span class="bg-orange-100 text-orange-600 w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                        Choisissez votre secteur
+                    </h2>
                     
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                         <div class="option-card rounded-xl p-6 text-center" onclick="setSector('vin')">
                             <i data-lucide="wine" class="mx-auto mb-4 text-orange-500 w-10 h-10"></i>
                             <h3 class="font-bold text-slate-900">Vins & Spiritueux</h3>
-                            <p class="text-xs text-slate-500 mt-2">Papiers texturés, Aqua-proof, Dorure</p>
+                            <p class="text-xs text-slate-500 mt-2">Papiers texturés, Aqua-proof, Luxe</p>
                         </div>
                         <div class="option-card rounded-xl p-6 text-center" onclick="setSector('industrie')">
                             <i data-lucide="package" class="mx-auto mb-4 text-blue-500 w-10 h-10"></i>
@@ -265,7 +302,7 @@
                         <div class="option-card rounded-xl p-6 text-center" onclick="setSector('pharma')">
                             <i data-lucide="activity" class="mx-auto mb-4 text-teal-500 w-10 h-10"></i>
                             <h3 class="font-bold text-slate-900">Pharmaceutique</h3>
-                            <p class="text-xs text-slate-500 mt-2">Faible migration, Cryogénie, Petits formats</p>
+                            <p class="text-xs text-slate-500 mt-2">Normes, Cryogénie, Sécurité</p>
                         </div>
                         <div class="option-card rounded-xl p-6 text-center" onclick="setSector('cosmetique')">
                             <i data-lucide="sparkles" class="mx-auto mb-4 text-purple-500 w-10 h-10"></i>
@@ -286,46 +323,71 @@
                 </div>
 
                 <!-- STEP 2: FORMAT -->
-                <div id="step2" class="step-content p-8">
-                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Format & Dimensions</h2>
-                    <p class="text-slate-500 mb-8">Définissez la géométrie de votre étiquette.</p>
+                <div id="step2" class="step-content p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span class="bg-orange-100 text-orange-600 w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                        Format & Dimensions
+                    </h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                         <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Rectangle')">
-                            <div class="w-12 h-8 border-2 border-slate-400 rounded-sm bg-slate-100"></div>
-                            <span class="font-bold text-sm">Rectangle</span>
+                            <div class="w-16 h-10 border-2 border-slate-400 rounded-sm bg-slate-100"></div>
+                            <span class="font-bold text-sm">Rectangle / Carré</span>
                         </div>
                         <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Rond/Ovale')">
-                            <div class="w-10 h-10 border-2 border-slate-400 rounded-full bg-slate-100"></div>
+                            <div class="w-12 h-12 border-2 border-slate-400 rounded-full bg-slate-100"></div>
                             <span class="font-bold text-sm">Rond / Ovale</span>
                         </div>
                         <div class="option-card rounded-xl p-4 flex flex-col items-center justify-center gap-3 h-32" onclick="selectShape(this, 'Forme Libre')">
-                            <i data-lucide="pen-tool" class="w-6 h-6 text-slate-400"></i>
+                            <i data-lucide="scissors" class="w-8 h-8 text-slate-400"></i>
                             <span class="font-bold text-sm">Forme Libre</span>
-                            <span class="text-xs text-slate-400">(Découpe laser)</span>
+                            <span class="text-xs text-slate-400 text-center">(Découpe selon tracé)</span>
                         </div>
                     </div>
 
-                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-                        <h3 class="font-bold text-slate-800 mb-4">Dimensions (en mm)</h3>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            Dimensions (en mm)
+                            <span class="tooltip-trigger" title="">?
+                                <span class="tooltip-text">
+                                    <strong>Largeur (Laize) :</strong> Dimension perpendiculaire au déroulement.<br>
+                                    <strong>Hauteur (Avance) :</strong> Dimension dans le sens du déroulement.
+                                </span>
+                            </span>
+                        </h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Largeur (Laize)</label>
-                                <input type="number" id="width" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="ex: 100">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Largeur (mm)</label>
+                                <input type="number" id="width" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition" placeholder="ex: 100">
                             </div>
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Hauteur (Avance)</label>
-                                <input type="number" id="height" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="ex: 150">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Hauteur (mm)</label>
+                                <input type="number" id="height" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition" placeholder="ex: 150">
                             </div>
                         </div>
-                        <div class="mt-4 flex gap-4">
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="checkLivret" class="text-orange-500 focus:ring-orange-500 rounded">
-                                <span class="text-sm text-slate-600 group-hover:text-orange-600 transition">Étiquette Livret (Multi-feuillets)</span>
+                        
+                        <div class="mt-6 flex flex-col gap-3">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded-lg transition">
+                                <input type="checkbox" id="checkLivret" class="w-5 h-5 text-orange-500 focus:ring-orange-500 rounded border-gray-300">
+                                <div>
+                                    <span class="text-sm font-bold text-slate-700 block flex items-center gap-2">
+                                        Étiquette Livret (Multi-feuillets)
+                                        <span class="tooltip-trigger" title="">?
+                                            <span class="tooltip-text">Étiquette composée de plusieurs pages (comme un mini-livre) pour inclure des notices ou traductions.</span>
+                                        </span>
+                                    </span>
+                                </div>
                             </label>
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="checkRectoVerso" class="text-orange-500 focus:ring-orange-500 rounded">
-                                <span class="text-sm text-slate-600 group-hover:text-orange-600 transition">Impression Recto-Verso (Sur colle)</span>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 hover:bg-white rounded-lg transition">
+                                <input type="checkbox" id="checkRectoVerso" class="w-5 h-5 text-orange-500 focus:ring-orange-500 rounded border-gray-300">
+                                <div>
+                                    <span class="text-sm font-bold text-slate-700 block flex items-center gap-2">
+                                        Impression Recto-Verso (Sur colle)
+                                        <span class="tooltip-trigger" title="">?
+                                            <span class="tooltip-text">Impression visible à travers le contenant transparent ou la vitre. Idéal pour vitrophanie ou spiritueux.</span>
+                                        </span>
+                                    </span>
+                                </div>
                             </label>
                         </div>
                     </div>
@@ -337,34 +399,51 @@
                 </div>
 
                 <!-- STEP 3: MATERIALS & FINISHES -->
-                <div id="step3" class="step-content p-8">
-                    <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-2xl font-bold text-slate-900">Matières & Finitions</h2>
-                        <span id="sector-display" class="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"></span>
+                <div id="step3" class="step-content p-6 md:p-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="bg-orange-100 text-orange-600 w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+                            Matières & Finitions
+                        </h2>
+                        <span id="sector-display" class="bg-orange-50 text-orange-600 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wide border border-orange-100"></span>
                     </div>
-                    <p class="text-slate-500 mb-8">Sélection intelligente basée sur votre secteur d'activité.</p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         
                         <!-- Col 1: Matière -->
-                        <div>
-                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="layers" width="18"></i> Support</h3>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                <i data-lucide="layers" width="18" class="text-orange-500"></i> Support
+                                <span class="tooltip-trigger" title="">?
+                                    <span class="tooltip-text">Le matériau de base de l'étiquette. Papier pour l'aspect, Synthétique pour la résistance.</span>
+                                </span>
+                            </h3>
                             <div class="space-y-3" id="materials-container">
                                 <!-- Options injected by JS -->
                             </div>
                         </div>
 
                         <!-- Col 2: Adhésif -->
-                        <div>
-                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="sticky-note" width="18"></i> Adhésif</h3>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                <i data-lucide="sticky-note" width="18" class="text-orange-500"></i> Adhésif
+                                <span class="tooltip-trigger" title="">?
+                                    <span class="tooltip-text">Permanent pour une tenue longue durée, Enlevable pour du temporaire, Renforcé pour surfaces difficiles.</span>
+                                </span>
+                            </h3>
                             <div class="space-y-3" id="adhesives-container">
                                 <!-- Options injected by JS -->
                             </div>
                         </div>
 
                         <!-- Col 3: Finitions -->
-                        <div>
-                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="sparkles" width="18"></i> Finitions</h3>
+                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                <i data-lucide="sparkles" width="18" class="text-orange-500"></i> Finitions
+                                <span class="tooltip-trigger" title="">?
+                                    <span class="tooltip-text">Le vernis protège l'encre. Le pelliculage offre une protection maximale (rayures, UV). La dorure apporte du luxe.</span>
+                                </span>
+                            </h3>
                             <div class="space-y-3" id="finishes-container">
                                 <!-- Options injected by JS -->
                             </div>
@@ -379,80 +458,122 @@
                 </div>
 
                 <!-- STEP 4: CONDITIONNEMENT & ENVOI -->
-                <div id="step4" class="step-content p-8">
-                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Conditionnement & Validation</h2>
-                    <p class="text-slate-500 mb-8">Format de livraison adapté à votre équipement.</p>
+                <div id="step4" class="step-content p-6 md:p-10">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span class="bg-orange-100 text-orange-600 w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+                        Conditionnement & Validation
+                    </h2>
 
                     <div class="mb-8">
                         <label class="block text-sm font-semibold text-slate-700 mb-3">Format de livraison</label>
                         <div class="flex flex-col sm:flex-row gap-4">
                             <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Rouleaux')">
-                                <i data-lucide="disc" class="mx-auto mb-2 text-slate-600"></i>
+                                <i data-lucide="disc" class="mx-auto mb-2 text-slate-600 w-8 h-8"></i>
                                 <span class="font-bold text-sm block">Rouleaux</span>
                                 <span class="text-xs text-slate-500">Pose auto / Imprimante</span>
                             </div>
                             <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Planches')">
-                                <i data-lucide="file" class="mx-auto mb-2 text-slate-600"></i>
+                                <i data-lucide="file" class="mx-auto mb-2 text-slate-600 w-8 h-8"></i>
                                 <span class="font-bold text-sm block">Planches A4/A5</span>
-                                <span class="text-xs text-slate-500">Pose manuelle</span>
+                                <span class="text-xs text-slate-500">Pose manuelle / Laser</span>
                             </div>
                             <div class="option-card rounded-xl px-6 py-4 text-center flex-1" onclick="selectOptionGroup('packaging', this, 'Unité')">
-                                <i data-lucide="scissors" class="mx-auto mb-2 text-slate-600"></i>
+                                <i data-lucide="scissors" class="mx-auto mb-2 text-slate-600 w-8 h-8"></i>
                                 <span class="font-bold text-sm block">À l'unité</span>
-                                <span class="text-xs text-slate-500">Distribution</span>
+                                <span class="text-xs text-slate-500">Distribution / Marketing</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-gray-100 pt-8">
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-3">Sens d'enroulement (Sortie)</label>
-                            <div class="grid grid-cols-2 gap-3">
+                            <label class="block text-sm font-semibold text-slate-700 mb-3 flex items-center gap-2">
+                                Sens d'enroulement (Sortie)
+                                <span class="tooltip-trigger" title="">?
+                                    <span class="tooltip-text">Indique comment l'étiquette sort du rouleau. Important pour les poseuses automatiques.<br><br>
+                                    - Pied : Le bas de l'image sort en premier.<br>
+                                    - Tête : Le haut de l'image sort en premier.</span>
+                                </span>
+                            </label>
+                            <!-- Visual selection for winding -->
+                            <div class="grid grid-cols-2 gap-4">
                                 <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Pied en premier')">
-                                    <i data-lucide="arrow-up-circle" class="text-slate-400"></i>
-                                    <span class="text-xs font-bold">Pied (Bas) premier</span>
+                                    <i data-lucide="arrow-down-to-line" class="text-slate-400 w-8 h-8"></i>
+                                    <span class="text-xs font-bold text-center">Pied (Bas) premier</span>
                                 </div>
                                 <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Tête en premier')">
-                                    <i data-lucide="arrow-down-circle" class="text-slate-400"></i>
-                                    <span class="text-xs font-bold">Tête (Haut) premier</span>
+                                    <i data-lucide="arrow-up-to-line" class="text-slate-400 w-8 h-8"></i>
+                                    <span class="text-xs font-bold text-center">Tête (Haut) premier</span>
                                 </div>
                                 <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Gauche premier')">
-                                    <i data-lucide="arrow-left-circle" class="text-slate-400"></i>
-                                    <span class="text-xs font-bold">Gauche premier</span>
+                                    <i data-lucide="arrow-left-to-line" class="text-slate-400 w-8 h-8"></i>
+                                    <span class="text-xs font-bold text-center">Gauche premier</span>
                                 </div>
                                 <div class="option-card p-3 rounded-lg flex flex-col items-center gap-2" onclick="selectOptionGroup('winding', this, 'Droit premier')">
-                                    <i data-lucide="arrow-right-circle" class="text-slate-400"></i>
-                                    <span class="text-xs font-bold">Droit premier</span>
+                                    <i data-lucide="arrow-right-to-line" class="text-slate-400 w-8 h-8"></i>
+                                    <span class="text-xs font-bold text-center">Droit premier</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="space-y-6">
+
+                        <div class="space-y-6 bg-slate-50 p-6 rounded-xl border border-slate-100">
                             <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Diamètre Mandrin</label>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
+                                    Diamètre Mandrin
+                                    <span class="tooltip-trigger" title="">?
+                                        <span class="tooltip-text">Diamètre du tube en carton au centre du rouleau.<br>76mm = Industriel<br>40mm = Bureau<br>25mm = Portable</span>
+                                    </span>
+                                </label>
                                 <select id="mandrin" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none bg-white">
                                     <option value="76mm">76 mm (Standard Industriel)</option>
                                     <option value="40mm">40 mm (Imprimante Bureau)</option>
                                     <option value="25mm">25 mm (Imprimante Mobile)</option>
                                 </select>
                             </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
+                                    Diamètre Extérieur Max (mm)
+                                    <span class="tooltip-trigger" title="">?
+                                        <span class="tooltip-text">Diamètre total du rouleau complet. Doit être inférieur à la capacité max de votre imprimante.</span>
+                                    </span>
+                                </label>
+                                <input type="number" placeholder="ex: 200mm" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">Quantité Totale</label>
                                 <input type="number" id="quantite" placeholder="ex: 10 000 étiquettes" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none bg-orange-50 font-bold text-orange-600">
                             </div>
-                            
-                            <!-- Email pour réception -->
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-2">Votre Email</label>
-                                <input type="email" id="userEmail" placeholder="votre@email.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
-                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NEW SECTION: PERSONAL INFO -->
+                    <h3 class="font-bold text-slate-900 mt-8 mb-4 border-t border-gray-200 pt-6">Vos Coordonnées</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                         <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Nom *</label>
+                            <input type="text" id="nom" placeholder="Votre nom" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Prénom *</label>
+                            <input type="text" id="prenom" placeholder="Votre prénom" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Société *</label>
+                            <input type="text" id="societe" placeholder="Nom de votre entreprise" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email Professionnel *</label>
+                            <input type="email" id="userEmail" placeholder="votre@email.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none">
                         </div>
                     </div>
 
                     <div class="mt-12 flex justify-between items-center">
                         <button type="button" onclick="prevStep(3)" class="text-slate-500 hover:text-slate-800 font-bold px-6 py-3">Retour</button>
-                        <button id="btnSend" type="button" onclick="generateAndSendPDF()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-xl shadow-xl transition transform hover:-translate-y-1 flex items-center gap-2">
+                        <button id="btnSend" type="button" onclick="generateAndSendPDF()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-xl shadow-xl transition transform hover:-translate-y-1 flex items-center gap-2 text-lg">
                             <span id="btnText">Envoyer la demande</span>
-                            <i data-lucide="send"></i>
+                            <i data-lucide="send" width="20"></i>
                         </button>
                     </div>
                 </div>
@@ -484,7 +605,7 @@
             </div>
             <div class="md:col-span-2">
                 <h4 class="text-white font-bold mb-6 uppercase tracking-wider">Newsletter</h4>
-                <p class="mb-4 text-slate-400">Recevez nos conseils techniques et offres exclusives.</p>
+                <p class="mb-4 text-slate-400">Recevez nos dernières actualités, conseils d'experts et offres exclusives.</p>
                 <form class="flex flex-col sm:flex-row gap-3">
                     <input type="email" placeholder="Votre email professionnel" class="bg-slate-900 border border-slate-800 text-white px-5 py-3 rounded-lg flex-grow focus:outline-none focus:border-orange-500 transition" />
                     <button class="bg-orange-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">S'inscrire</button>
@@ -521,64 +642,69 @@
             winding: '',
             mandrin: '',
             quantity: '',
+            // Personal Info
+            nom: '',
+            prenom: '',
+            societe: '',
             userEmail: ''
         };
 
-        // --- Logic: Options Data (Based on user files) ---
+        // --- Logic: Options Data ---
+        // Basé sur les fichiers CSV fournis
         const optionsData = {
             'vin': {
                 label: 'Vins & Spiritueux',
                 materials: [
-                    { name: 'Papier Texturé (Vergé/Coton)', tooltip: 'Aspect authentique et traditionnel.' },
+                    { name: 'Papier Texturé (Vergé/Coton)', tooltip: 'Aspect authentique et traditionnel pour vins de prestige.' },
                     { name: 'Papier Couché Premium', tooltip: 'Rendu brillant pour couleurs éclatantes.' },
-                    { name: 'Synthétique PP (Aqua-Proof)', tooltip: 'Résiste au seau à glace et humidité.' },
-                    { name: 'Papier Biosourcé Canne/Fibre', tooltip: 'Éco-responsable et naturel.' }
+                    { name: 'Synthétique PP (Aqua-Proof)', tooltip: 'Résistance exceptionnelle à l\'eau et au seau à glace.' },
+                    { name: 'Papier Biosourcé Canne/Fibre', tooltip: 'Éco-responsable, à base de résidus de canne à sucre.' }
                 ],
                 adhesives: [
-                    { name: 'Permanent (WLA - Wet Strength)', tooltip: 'Résiste à l\'immersion dans l\'eau.' },
-                    { name: 'Enlevable (Soluble)', tooltip: 'Pour le réemploi des bouteilles.' }
+                    { name: 'Permanent (WLA - Wet Strength)', tooltip: 'Spécial bouteilles : résiste à l\'immersion dans l\'eau froide.' },
+                    { name: 'Enlevable (Soluble)', tooltip: 'Disparaît au lavage pour le réemploi des bouteilles.' }
                 ],
-                finishes: ['Dorure à chaud', 'Gaufrage', 'Vernis Sélectif 3D', 'Pelliculage Mat Soft-Touch']
+                finishes: ['Dorure à chaud', 'Gaufrage (Relief)', 'Vernis Sélectif 3D', 'Pelliculage Mat Soft-Touch']
             },
             'industrie': {
                 label: 'Industrie & Logistique',
                 materials: [
-                    { name: 'Polyester (PET) Blanc/Argent', tooltip: 'Extrême résistance mécanique et thermique.' },
-                    { name: 'Polypropylène (PP) Renforcé', tooltip: 'Résistant aux déchirures.' },
-                    { name: 'Vinyle (PVC)', tooltip: 'Souple pour surfaces courbes.' },
-                    { name: 'Polyimide (Kapton)', tooltip: 'Très haute température (260°C).' }
+                    { name: 'Polyester (PET) Blanc/Argent', tooltip: 'Extrême résistance mécanique, thermique et chimique.' },
+                    { name: 'Polypropylène (PP) Renforcé', tooltip: 'Indéchirable, idéal pour les bidons et l\'extérieur.' },
+                    { name: 'Vinyle (PVC)', tooltip: 'Souple, épouse les formes courbes et câbles.' },
+                    { name: 'Polyimide (Kapton)', tooltip: 'Résiste aux très hautes températures (260°C) pour électronique.' }
                 ],
                 adhesives: [
-                    { name: 'Permanent Renforcé (High Tack)', tooltip: 'Pour surfaces rugueuses ou grasses.' },
-                    { name: 'Permanent Standard', tooltip: 'Usage général.' }
+                    { name: 'Permanent Renforcé (High Tack)', tooltip: 'Colle puissante pour surfaces rugueuses, grasses ou plastiques.' },
+                    { name: 'Permanent Standard', tooltip: 'Usage général sur surfaces lisses.' }
                 ],
                 finishes: ['Pelliculage de protection (Anti-UV/Chimie)', 'Vernis Mat']
             },
             'pharma': {
                 label: 'Pharmaceutique & Santé',
                 materials: [
-                    { name: 'Papier Couché Faible Migration', tooltip: 'Conforme normes santé.' },
-                    { name: 'PP/PE Blanc ou Transparent', tooltip: 'Souple pour flacons et tubes.' },
-                    { name: 'Papier Cryogénique', tooltip: 'Résiste jusqu\'à -196°C.' },
-                    { name: 'Étiquette Livret (Multipages)', tooltip: 'Pour notices volumineuses.' }
+                    { name: 'Papier Couché Faible Migration', tooltip: 'Conforme aux normes de sécurité sanitaire.' },
+                    { name: 'PP/PE Blanc ou Transparent', tooltip: 'Souple et résistant pour flacons de petit diamètre.' },
+                    { name: 'Papier Cryogénique', tooltip: 'Résiste à l\'azote liquide (-196°C) et aux cycles de congélation.' },
+                    { name: 'Étiquette Livret (Multipages)', tooltip: 'Intègre une notice volumineuse directement sur le produit.' }
                 ],
                 adhesives: [
-                    { name: 'Permanent Cryogénique', tooltip: 'Azote liquide et congélateurs.' },
-                    { name: 'Permanent Pharma', tooltip: 'Sécurité migration.' },
-                    { name: 'Double Enduction', tooltip: 'Détachable pour dossier patient.' }
+                    { name: 'Permanent Cryogénique', tooltip: 'Pour conservation en azote liquide et congélateurs -80°C.' },
+                    { name: 'Permanent Pharma', tooltip: 'Sécurité migration et bonne tenue sur verre/plastique.' },
+                    { name: 'Double Enduction', tooltip: 'Partie détachable pour la traçabilité (dossier patient).' }
                 ],
                 finishes: ['Vernis Brillant', 'Témoin de stérilisation (Thermochromique)']
             },
             'cosmetique': {
                 label: 'Cosmétique & Beauté',
                 materials: [
-                    { name: 'PP Ultra-Transparent (No-label look)', tooltip: 'Invisible sur le flacon.' },
-                    { name: 'PE Souple (Squeezable)', tooltip: 'Pour tubes souples.' },
-                    { name: 'Papier Métallisé', tooltip: 'Effet luxe or/argent.' },
-                    { name: 'Plastique Océanique Recyclé', tooltip: 'Engagement environnemental fort.' }
+                    { name: 'PP Ultra-Transparent (No-label look)', tooltip: 'Invisible sur le flacon, effet impression directe.' },
+                    { name: 'PE Souple (Squeezable)', tooltip: 'Se déforme sans pli, idéal pour tubes souples.' },
+                    { name: 'Papier Métallisé', tooltip: 'Effet luxe or ou argent brillant.' },
+                    { name: 'Plastique Océanique Recyclé', tooltip: 'Fabriqué à partir de déchets marins.' }
                 ],
                 adhesives: [
-                    { name: 'Permanent Transparent', tooltip: 'Invisible sous le film.' },
+                    { name: 'Permanent Transparent', tooltip: 'Invisible sous le film transparent.' },
                     { name: 'Renforcé', tooltip: 'Résistant aux huiles et crèmes.' }
                 ],
                 finishes: ['Dorure à froid', 'Sérigraphie (Relief)', 'Vernis Brillant', 'Vernis Mat']
@@ -586,27 +712,27 @@
             'securite': {
                 label: 'Sécurité & Contrôle',
                 materials: [
-                    { name: 'Polyester VOID (Blanc/Argent)', tooltip: 'Laisse un message à l\'arrachage.' },
-                    { name: 'Vinyle Destructible (Coquille d\'oeuf)', tooltip: 'Se brise en morceaux.' },
-                    { name: 'Hologramme 2D/3D', tooltip: 'Anti-contrefaçon visuelle.' }
+                    { name: 'Polyester VOID (Blanc/Argent)', tooltip: 'Laisse un message "VOID" ou damier à l\'arrachage.' },
+                    { name: 'Vinyle Destructible (Coquille d\'oeuf)', tooltip: 'Se brise en mille morceaux à la tentative de décollage.' },
+                    { name: 'Hologramme 2D/3D', tooltip: 'Image complexe infalsifiable pour l\'authentification.' }
                 ],
                 adhesives: [
-                    { name: 'Permanent Inviolable', tooltip: 'Prise rapide et définitive.' }
+                    { name: 'Permanent Inviolable', tooltip: 'Prise rapide et définitive pour empêcher le transfert.' }
                 ],
                 finishes: ['Numérotation Séquentielle', 'Vernis de protection', 'Encre invisible UV']
             },
             'eco': {
                 label: 'Écologique',
                 materials: [
-                    { name: 'Papier Canne-Fibre (Bagasse)', tooltip: '95% résidus de canne à sucre.' },
-                    { name: 'Papier Herbe (Grass Paper)', tooltip: 'Fibres d\'herbe séchée.' },
-                    { name: 'Papier Minéral (Pierre)', tooltip: 'Sans bois ni eau.' },
-                    { name: 'Plastique Océanique Recyclé', tooltip: 'Déchets collectés près des côtes.' },
-                    { name: 'PLA (Amidon de Maïs)', tooltip: 'Biodégradable & Compostable.' }
+                    { name: 'Papier Canne-Fibre (Bagasse)', tooltip: '95% résidus de canne à sucre. Texture naturelle.' },
+                    { name: 'Papier Herbe (Grass Paper)', tooltip: 'Contient des fibres d\'herbe, aspect moucheté.' },
+                    { name: 'Papier Minéral (Pierre)', tooltip: 'Fabriqué sans eau ni bois, très résistant.' },
+                    { name: 'Plastique Océanique Recyclé', tooltip: 'Valorisant les déchets collectés près des côtes.' },
+                    { name: 'PLA (Amidon de Maïs)', tooltip: 'Bioplastique 100% Biodégradable & Compostable.' }
                 ],
                 adhesives: [
-                    { name: 'Acrylique Base Eau (Bio)', tooltip: 'Faible impact environnemental.' },
-                    { name: 'Compostable', tooltip: 'Norme EN 13432.' }
+                    { name: 'Acrylique Base Eau (Bio)', tooltip: 'Formulation plus respectueuse de l\'environnement.' },
+                    { name: 'Compostable', tooltip: 'Certifié Norme EN 13432.' }
                 ],
                 finishes: ['Vernis Mat (Aspect naturel)', 'Non pelliculé (Zéro plastique)']
             }
@@ -617,7 +743,7 @@
             configState.sector = sector;
             configState.sectorLabel = optionsData[sector].label;
             
-            // UI Update
+            // Visual Feedback
             const cards = document.querySelectorAll('#step1 .option-card');
             cards.forEach(card => card.classList.remove('selected'));
             event.currentTarget.classList.add('selected');
@@ -644,7 +770,7 @@
             const container = element.parentNode;
             Array.from(container.children).forEach(el => {
                 el.classList.remove('selected', 'border-orange-500', 'bg-orange-50');
-                el.classList.add('border-gray-200'); // default border
+                el.classList.add('border-gray-200'); 
             });
             element.classList.remove('border-gray-200');
             element.classList.add('selected', 'border-orange-500', 'bg-orange-50');
@@ -653,41 +779,41 @@
         function loadStep3(sector) {
             const data = optionsData[sector];
             
-            // Materials
+            // Generate Materials
             let matHTML = '';
             data.materials.forEach(m => {
                 matHTML += `
-                    <div class="tooltip-container">
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
-                            <input type="radio" name="material" value="${m.name}" class="text-orange-500 focus:ring-orange-500" onclick="configState.material = '${m.name}'">
-                            <span class="text-sm font-medium">${m.name}</span>
+                    <div class="tooltip-container w-full">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition w-full">
+                            <input type="radio" name="material" value="${m.name}" class="text-orange-500 focus:ring-orange-500 flex-shrink-0" onclick="configState.material = '${m.name}'">
+                            <span class="text-sm font-medium text-slate-700">${m.name}</span>
                         </label>
                         <div class="tooltip-text">${m.tooltip}</div>
                     </div>`;
             });
             document.getElementById('materials-container').innerHTML = matHTML;
 
-            // Adhesives
+            // Generate Adhesives
             let adhHTML = '';
             data.adhesives.forEach(a => {
                 adhHTML += `
-                    <div class="tooltip-container">
-                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
-                            <input type="radio" name="adhesive" value="${a.name}" class="text-orange-500 focus:ring-orange-500" onclick="configState.adhesive = '${a.name}'">
-                            <span class="text-sm font-medium">${a.name}</span>
+                    <div class="tooltip-container w-full">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition w-full">
+                            <input type="radio" name="adhesive" value="${a.name}" class="text-orange-500 focus:ring-orange-500 flex-shrink-0" onclick="configState.adhesive = '${a.name}'">
+                            <span class="text-sm font-medium text-slate-700">${a.name}</span>
                         </label>
                          <div class="tooltip-text">${a.tooltip}</div>
                     </div>`;
             });
             document.getElementById('adhesives-container').innerHTML = adhHTML;
 
-            // Finishes
+            // Generate Finishes
             let finHTML = '';
             data.finishes.forEach(f => {
                 finHTML += `
-                    <label class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition cursor-pointer">
-                        <input type="checkbox" value="${f}" class="rounded text-orange-500 focus:ring-orange-500 border-gray-300" onchange="updateFinishes(this)">
-                        <span class="text-sm">${f}</span>
+                    <label class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded transition cursor-pointer w-full border border-transparent hover:border-gray-200">
+                        <input type="checkbox" value="${f}" class="rounded text-orange-500 focus:ring-orange-500 border-gray-300 flex-shrink-0 w-4 h-4" onchange="updateFinishes(this)">
+                        <span class="text-sm text-slate-700">${f}</span>
                     </label>`;
             });
             document.getElementById('finishes-container').innerHTML = finHTML;
@@ -721,43 +847,56 @@
         }
 
         function updateProgressBar(stepNumber) {
-            const percentages = {1: '0%', 2: '33%', 3: '66%', 4: '100%'};
-            document.getElementById('progress-bar').style.width = percentages[stepNumber];
+            // Safe access to elements
+            const line1 = document.getElementById('line1');
+            const line2 = document.getElementById('line2');
+            const line3 = document.getElementById('line3');
+
+            if(line1) line1.style.width = stepNumber >= 2 ? '100%' : '0%';
+            if(line2) line2.style.width = stepNumber >= 3 ? '100%' : '0%';
+            if(line3) line3.style.width = stepNumber >= 4 ? '100%' : '0%';
 
             for(let i=1; i<=4; i++) {
                 const ind = document.getElementById('step'+i+'-indicator');
-                const circle = ind.querySelector('span:first-child');
-                if(i <= stepNumber) {
-                    ind.classList.remove('text-slate-400');
-                    ind.classList.add('text-orange-500', 'font-bold');
-                    circle.classList.remove('bg-gray-200', 'text-slate-600');
-                    circle.classList.add('bg-orange-500', 'text-white');
-                } else {
-                    ind.classList.add('text-slate-400');
-                    ind.classList.remove('text-orange-500', 'font-bold');
-                    circle.classList.add('bg-gray-200', 'text-slate-600');
-                    circle.classList.remove('bg-orange-500', 'text-white');
+                if(!ind) continue;
+                
+                const circle = ind.querySelector('.step-circle');
+                if (circle) {
+                    if(i <= stepNumber) {
+                        ind.classList.remove('text-slate-400');
+                        ind.classList.add('text-orange-500', 'font-bold');
+                        circle.classList.remove('bg-gray-200', 'text-slate-500');
+                        circle.classList.add('bg-orange-500', 'text-white');
+                    } else {
+                        ind.classList.add('text-slate-400');
+                        ind.classList.remove('text-orange-500', 'font-bold');
+                        circle.classList.add('bg-gray-200', 'text-slate-500');
+                        circle.classList.remove('bg-orange-500', 'text-white');
+                    }
                 }
             }
         }
 
-        // --- PDF Generation & Sending ---
+        // --- PDF Generation & Mailto Logic ---
         async function generateAndSendPDF() {
-            // Collect final data
+            // 1. Collect final data
             configState.mandrin = document.getElementById('mandrin').value;
             configState.quantity = document.getElementById('quantite').value;
+            configState.nom = document.getElementById('nom').value;
+            configState.prenom = document.getElementById('prenom').value;
+            configState.societe = document.getElementById('societe').value;
             configState.userEmail = document.getElementById('userEmail').value;
 
-            // Basic validation
-            if(!configState.userEmail) {
-                alert("Veuillez entrer votre adresse email.");
+            // 2. Validate
+            if(!configState.userEmail || !configState.nom || !configState.prenom || !configState.societe) {
+                alert("Veuillez remplir tous les champs obligatoires (Nom, Prénom, Société, Email).");
                 return;
             }
 
             const btn = document.getElementById('btnSend');
             const btnText = document.getElementById('btnText');
             
-            // Loading State
+            // 3. UI Loading
             btn.disabled = true;
             btnText.innerHTML = ""; 
             const spinner = document.createElement('div');
@@ -769,9 +908,7 @@
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF();
                 
-                // Add Logo (Using the provided URL - Note: CORS might block this in local file, 
-                // in production use a local asset or base64 string)
-                // For demo purposes, we'll try to add it, if it fails we continue.
+                // Add Logo
                 const logoUrl = "https://i.postimg.cc/8kXD1V5K/logo-printeknologies.png";
                 try {
                     const img = await new Promise((resolve) => {
@@ -781,62 +918,96 @@
                         image.onload = () => resolve(image);
                         image.onerror = () => resolve(null);
                     });
-                    if(img) doc.addImage(img, 'PNG', 10, 10, 50, 15); // x, y, w, h
+                    if(img) doc.addImage(img, 'PNG', 10, 10, 50, 15);
                 } catch(e) { console.log("Image load error", e); }
 
-                // Title
-                doc.setFontSize(22);
-                doc.setTextColor(234, 88, 12); // Orange
-                doc.text("Demande de Devis - Configuration", 10, 40);
+                // Unique Reference (Simulated ID)
+                const uniqueRef = 'DEV-' + Date.now().toString().slice(-6) + '-' + Math.random().toString(36).substr(2, 3).toUpperCase();
 
-                // Date
+                // PDF Header
+                doc.setFontSize(22);
+                doc.setTextColor(234, 88, 12); // Orange brand color
+                doc.text("Demande de Devis", 10, 40);
+                
                 doc.setFontSize(10);
                 doc.setTextColor(100);
-                doc.text("Date: " + new Date().toLocaleDateString(), 10, 50);
+                doc.text(`Réf: ${uniqueRef}`, 10, 50);
+                doc.text(`Date: ${new Date().toLocaleDateString()}`, 10, 55);
 
-                // Table Content
+                // Client Info Section
+                doc.setFontSize(12);
+                doc.setTextColor(0);
+                doc.text("Informations Client :", 10, 70);
+                doc.setFontSize(10);
+                doc.text(`Société : ${configState.societe}`, 10, 76);
+                doc.text(`Contact : ${configState.prenom} ${configState.nom}`, 10, 81);
+                doc.text(`Email : ${configState.userEmail}`, 10, 86);
+
+                // Configuration Table
                 const tableData = [
                     ["Secteur", configState.sectorLabel],
-                    ["Format", `${configState.shape || 'Non défini'} (${configState.width || 0} x ${configState.height || 0} mm)`],
-                    ["Options Spéciales", `${configState.isLivret ? 'Livret ' : ''}${configState.isRectoVerso ? 'Recto-Verso' : ''}`],
+                    ["Format", `${configState.shape || 'Non défini'} (${configState.width || '?'} x ${configState.height || '?'} mm)`],
+                    ["Options Spéciales", `${configState.isLivret ? 'Livret, ' : ''}${configState.isRectoVerso ? 'Recto-Verso' : ''}`],
                     ["Matière", configState.material || 'Non défini'],
                     ["Adhésif", configState.adhesive || 'Non défini'],
                     ["Finitions", configState.finishes.join(', ') || 'Aucune'],
                     ["Conditionnement", configState.packaging || 'Rouleaux'],
                     ["Sens de sortie", configState.winding || 'Non défini'],
                     ["Mandrin", configState.mandrin],
-                    ["Quantité", configState.quantity],
-                    ["Email Client", configState.userEmail]
+                    ["Quantité", configState.quantity]
                 ];
 
                 doc.autoTable({
-                    startY: 60,
+                    startY: 95,
                     head: [['Paramètre', 'Sélection']],
                     body: tableData,
                     theme: 'striped',
                     headStyles: { fillColor: [234, 88, 12] }
                 });
 
-                // Generate Blob
+                // Generate PDF Blob
                 const pdfBlob = doc.output('blob');
                 
-                // Simulate sending to backend (API simulation)
-                await new Promise(r => setTimeout(r, 1500));
+                // 5. Trigger Mail Client (mailto)
+                const subject = `Configuration Étiquette - ${uniqueRef} - ${configState.userEmail}`;
+                const body = `Bonjour Printeknologies,\n\n` +
+                             `Veuillez trouver ci-dessous ma demande de devis configurée en ligne (Réf: ${uniqueRef}).\n\n` +
+                             `--- COORDONNÉES ---\n` +
+                             `Société : ${configState.societe}\n` +
+                             `Nom : ${configState.prenom} ${configState.nom}\n` +
+                             `Email : ${configState.userEmail}\n\n` +
+                             `--- CONFIGURATION ---\n` +
+                             `Secteur : ${configState.sectorLabel}\n` +
+                             `Format : ${configState.shape} (${configState.width}x${configState.height}mm)\n` +
+                             `Matière : ${configState.material}\n` +
+                             `Adhésif : ${configState.adhesive}\n` +
+                             `Finitions : ${configState.finishes.join(', ')}\n` +
+                             `Conditionnement : ${configState.packaging} (${configState.winding})\n` +
+                             `Quantité : ${configState.quantity}\n\n` +
+                             `Cordialement,\n${configState.prenom} ${configState.nom}`;
 
-                // Success State
+                // Force open mail client
+                const mailtoLink = `mailto:c.casellas@printeknologies.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                window.location.href = mailtoLink;
+
+                // 6. Offer PDF Download
+                doc.save(`Devis_${uniqueRef}.pdf`);
+
+                // 7. Reset UI
                 btn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
                 btn.classList.add('bg-green-600');
-                btnText.innerText = "Demande envoyée !";
+                btn.disabled = false;
+                btnText.innerText = "Email ouvert !";
                 
-                // Alert for demo purpose (In real app, backend sends email)
-                alert("Votre configuration a été générée. Dans un environnement réel, le PDF serait envoyé automatiquement à c.casellas@printeknologies.com et une copie à votre adresse.");
-
-                // Optional: Download for user
-                doc.save('Devis_Printeknologies.pdf');
+                // Alert explanation
+                setTimeout(() => {
+                   alert(`Votre client mail s'est ouvert avec le récapitulatif (Réf: ${uniqueRef}).\n\nLe PDF détaillé a également été téléchargé.`); 
+                }, 1000);
 
             } catch (error) {
                 console.error(error);
-                alert("Une erreur est survenue lors de la génération du PDF.");
+                alert("Erreur lors de la génération. Veuillez réessayer.");
                 btn.disabled = false;
                 btnText.innerText = "Réessayer";
             }
